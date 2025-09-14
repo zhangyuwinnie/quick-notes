@@ -19,12 +19,311 @@
   border: 1px solid #e1e5e9;
 }
 
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
 .todo-title {
-  margin: 0 0 1.5rem 0;
+  margin: 0;
   color: #333;
-  text-align: center;
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+.save-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.unsaved-indicator {
+  color: #f39c12;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.save-button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.save-button:hover {
+  background-color: #2980b9;
+}
+
+.save-button:active {
+  background-color: #21618c;
+}
+
+.history-button {
+  background-color: #95a5a6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.history-button:hover {
+  background-color: #7f8c8d;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 80vh;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #333;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.clear-history-button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clear-history-button:hover {
+  background-color: #c0392b;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-button:hover {
+  color: #333;
+}
+
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  max-height: calc(80vh - 120px);
+}
+
+/* Diff Styles */
+.diff-section {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.diff-info {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.diff-content {
+  background: white;
+  border-radius: 6px;
+  padding: 1rem;
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 0.8rem;
+}
+
+.diff-line {
+  margin-bottom: 0.5rem;
+  padding: 0.25rem;
+  border-radius: 4px;
+}
+
+.line-num {
+  color: #666;
+  margin-right: 0.5rem;
+  font-weight: bold;
+}
+
+.diff-added {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.diff-removed {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.diff-changed {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.clear-selection-button {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.clear-selection-button:hover {
+  background-color: #5a6268;
+}
+
+/* Version List Styles */
+.versions-list h3 {
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.version-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.version-item:hover {
+  border-color: #3498db;
+  background-color: #f8f9fa;
+}
+
+.version-item.selected {
+  border-color: #3498db;
+  background-color: #e3f2fd;
+}
+
+.version-info {
+  flex: 1;
+}
+
+.version-info h4 {
+  margin: 0 0 0.25rem 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.version-timestamp {
+  margin: 0 0 0.5rem 0;
+  color: #666;
+  font-size: 0.75rem;
+}
+
+.version-preview {
+  margin: 0;
+  color: #777;
+  font-size: 0.8rem;
+  font-family: monospace;
+}
+
+.version-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.load-button {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.load-button:hover {
+  background-color: #2ecc71;
+}
+
+.select-button {
+  background-color: #95a5a6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.select-button:hover {
+  background-color: #7f8c8d;
+}
+
+.select-button.selected {
+  background-color: #3498db;
+}
+
+.select-button.selected:hover {
+  background-color: #2980b9;
 }
 
 /* Force MDX editor to use full width and set min height */
