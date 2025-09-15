@@ -83,6 +83,26 @@
   background-color: #7f8c8d;
 }
 
+.settings-button {
+  background-color: #34495e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-button:hover {
+  background-color: #2c3e50;
+}
+
 /* Modal Styles */
 .modal-overlay {
   position: fixed;
@@ -234,6 +254,56 @@
   background-color: #5a6268;
 }
 
+.diff-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.generate-summary-button {
+  background-color: #9b59b6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.generate-summary-button:hover:not(:disabled) {
+  background-color: #8e44ad;
+}
+
+.generate-summary-button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+/* AI Summary Styles */
+.ai-summary {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #9b59b6;
+}
+
+.ai-summary h4 {
+  margin: 0 0 1rem 0;
+  color: #9b59b6;
+  font-size: 1rem;
+}
+
+.summary-content {
+  color: #333;
+  line-height: 1.6;
+}
+
+.summary-content p {
+  margin: 0 0 0.5rem 0;
+}
+
 /* Version List Styles */
 .versions-list h3 {
   color: #333;
@@ -324,6 +394,74 @@
 
 .select-button.selected:hover {
   background-color: #2980b9;
+}
+
+/* API Key Modal Styles */
+.api-key-modal {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.api-key-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  margin: 1rem 0;
+  box-sizing: border-box;
+}
+
+.api-key-input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.api-key-actions {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.save-api-key-button {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+.save-api-key-button:hover {
+  background-color: #2ecc71;
+}
+
+.remove-api-key-button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+.remove-api-key-button:hover {
+  background-color: #c0392b;
+}
+
+.api-key-note {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 1rem 0 0 0;
+  line-height: 1.4;
 }
 
 /* Force MDX editor to use full width and set min height */
